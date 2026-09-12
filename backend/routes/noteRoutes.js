@@ -11,7 +11,6 @@ const { protect } = require("../middleware/authMiddleware");
 
 // All note routes are protected by JWT authentication
 router.route("/").get(protect, getNotes).post(protect, createNote);
-
 router
     .route("/:id")
     .get(protect, getNoteById)
