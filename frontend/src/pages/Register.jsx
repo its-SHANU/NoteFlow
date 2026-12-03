@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import API from "../api";
 import sunsetImg from "../assets/sunset-illustration.jpg";
 import "./Login.css";
 
@@ -17,8 +17,8 @@ function Register({ onSwitchToLogin, onAuthSuccess }) {
     setLoading(true);
 
     try {
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/register",
+      const response = await API.post(
+        "/api/auth/register",
         { name, email, password }
       );
 
